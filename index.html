@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Symphony - Premium Music Player</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <div id="loading-screen" class="loading-screen">
+        <div class="spinner"></div>
+        <h2>Loading Symphony...</h2>
+    </div>
+
+    <div class="app-container">
+        
+        <aside class="sidebar">
+            <div class="brand">
+                <i class="fa-solid fa-waveform-lines logo-icon"></i>
+                <h2>Symphony</h2>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-target="discover"><i class="fa-solid fa-compass"></i> Discover</a>
+                <a href="#" class="nav-item" data-target="favorites"><i class="fa-solid fa-heart"></i> Favorites</a>
+                <a href="#" class="nav-item" data-target="recent"><i class="fa-solid fa-clock-rotate-left"></i> Recently Played</a>
+            </nav>
+            <div class="sidebar-footer">
+                <button id="theme-toggle" class="control-btn" title="Toggle Theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <button id="timer-btn" class="control-btn" title="Sleep Timer">
+                    <i class="fa-solid fa-hourglass-start"></i>
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="search-input" placeholder="Search tracks, artists, albums...">
+                </div>
+                <div class="view-indicator">
+                    <h3 id="current-view-title">Discover</h3>
+                </div>
+            </header>
+
+            <div class="content-body">
+                <section class="display-panel">
+                    <div class="album-wrapper">
+                        <img src="assets/images/album1.png" alt="Album Art" id="main-album-art" class="album-art">
+                        <div class="visualizer-overlay" id="visualizer">
+                            <span class="bar"></span>
+                            <span class="bar"></span>
+                            <span class="bar"></span>
+                            <span class="bar"></span>
+                            <span class="bar"></span>
+                        </div>
+                    </div>
+                    <div class="track-meta">
+                        <h1 id="track-title">Select a Song</h1>
+                        <p id="track-artist">Artist Name</p>
+                    </div>
+                </section>
+
+                <section class="playlist-panel">
+                    <div class="panel-header">
+                        <h3>Tracks</h3>
+                        <span id="track-count" class="badge">0 Songs</span>
+                    </div>
+                    <div id="playlist-container" class="playlist-container">
+                        </div>
+                </section>
+            </div>
+        </main>
+
+        <footer class="playback-dock">
+            <div class="progress-container" id="progress-container">
+                <div class="progress-bar" id="progress-bar"></div>
+                <div class="progress-head"></div>
+            </div>
+            
+            <div class="dock-contents">
+                <div class="mini-track-info">
+                    <img src="assets/images/album1.png" alt="" id="dock-thumb" class="dock-thumb">
+                    <div>
+                        <h4 id="dock-title">Song Title</h4>
+                        <p id="dock-artist">Artist</p>
+                    </div>
+                    <button id="dock-fav-btn" class="action-icon"><i class="fa-regular fa-heart"></i></button>
+                </div>
+
+                <div class="player-controls">
+                    <button id="shuffle-btn" class="control-btn" title="Shuffle (S)"><i class="fa-solid fa-shuffle"></i></button>
+                    <button id="prev-btn" class="control-btn" title="Previous (Arrow Left)"><i class="fa-solid fa-backward-step"></i></button>
+                    <button id="play-btn" class="control-btn master-play" title="Play/Pause (Space)"><i class="fa-solid fa-play"></i></button>
+                    <button id="next-btn" class="control-btn" title="Next (Arrow Right)"><i class="fa-solid fa-forward-step"></i></button>
+                    <button id="repeat-btn" class="control-btn" title="Repeat Mode (R)"><i class="fa-solid fa-repeat"></i><span id="repeat-badge"></span></button>
+                </div>
+
+                <div class="utility-controls">
+                    <div class="time-display">
+                        <span id="time-current">0:00</span> / <span id="time-total">0:00</span>
+                    </div>
+                    <div class="volume-container">
+                        <button id="mute-btn" class="control-btn" title="Mute (M)"><i class="fa-solid fa-volume-high"></i></button>
+                        <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="0.8" class="slider">
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <div id="toast-container" class="toast-container"></div>
+
+    <audio id="audio-engine" preload="auto"></audio>
+
+    <script src="js/storage.js"></script>
+    <script src="js/playlist.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
